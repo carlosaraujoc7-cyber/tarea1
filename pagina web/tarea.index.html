@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Era de la IA - Capítulo 1</title>
+    <meta name="description" content="Un viaje didáctico a través del storytelling sobre la Inteligencia Artificial y su impacto en la economía y sociedad moderna">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .scene {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .scene:hover {
+            transform: translateY(-5px);
+        }
+        
+        .scene-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+        
+        .scene-icon {
+            background-color: var(--secondary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .scene-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .scene-content {
+            padding: 1rem 0;
+        }
+        
+        .key-points {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .key-points li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .quiz-container {
+            background-color: #e8f4fc;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .quiz-question {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .quiz-options {
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-option {
+            display: block;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .quiz-option:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .quiz-submit {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .quiz-submit:hover {
+            background-color: #2980b9;
+        }
+        
+        .quiz-result {
+            margin-top: 1rem;
+            font-weight: bold;
+            display: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #e9f7fe;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: transparent;
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 5px;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .reset-quiz {
+            background-color: var(--accent);
+            margin-left: 10px;
+        }
+        
+        .reset-quiz:hover {
+            background-color: #c0392b;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .scene {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .scene-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .scene-icon {
+                margin-bottom: 0.5rem;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .comparison-table th, 
+            .comparison-table td {
+                padding: 0.5rem;
+            }
+            
+            .quiz-container {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .quiz-option {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <header>
+        <div class="header-content">
+            <h1>Capítulo 1: La Era de la IA</h1>
+            <p class="subtitle">Un viaje didáctico a través del storytelling sobre la Inteligencia Artificial y su impacto en la economía y sociedad moderna</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="scene">
+            <div class="scene-header">
+                <div class="scene-icon">1</div>
+                <h2 class="scene-title">El falso Rembrandt</h2>
+            </div>
+            <div class="scene-content">
+                <p>En una elegante sala de arte, un grupo de expertos observa un retrato.</p>
+                <p><strong>—"¡Es un Rembrandt!"</strong> —exclama uno.</p>
+                <p>Pero segundos después, descubren la verdad: la pintura no fue creada por un ser humano, sino por una máquina.</p>
+                <p>Un algoritmo, alimentado con miles de obras del maestro, "aprendió" su estilo y generó un cuadro completamente nuevo.</p>
+                
+                <div class="highlight">
+                    <p>Aquí comienza nuestra historia: la Inteligencia Artificial no solo imita, sino que crea.</p>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">¿Qué demuestra el caso del "falso Rembrandt" sobre las capacidades de la IA?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="quiz1" value="a"> a) La IA solo puede copiar obras existentes</label>
+                        <label class="quiz-option"><input type="radio" name="quiz1" value="b"> b) La IA puede crear obras originales basadas en patrones aprendidos</label>
+                        <label class="quiz-option"><input type="radio" name="quiz1" value="c"> c) La IA nunca podrá igualar la creatividad humana</label>
+                    </div>
+                    <button class="quiz-submit" onclick="checkQuiz(1)">Verificar respuesta</button>
+                    <button class="quiz-submit reset-quiz" onclick="resetQuiz(1)">Reiniciar</button>
+                    <div class="quiz-result" id="result1"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scene">
+            <div class="scene-header">
+                <div class="scene-icon">2</div>
+                <h2 class="scene-title">El nuevo motor invisible</h2>
+            </div>
+            <div class="scene-content">
+                <p>Los autores nos cuentan que la IA es como la electricidad del siglo XXI: invisible, pero presente en cada rincón.</p>
+                <p>No se trata de robots futuristas que piensan como humanos, sino de IA débil: algoritmos que hacen una cosa muy bien.</p>
+                
+                <ul class="key-points">
+                    <li><strong>Amazon</strong> ajusta precios en segundos.</li>
+                    <li><strong>Walmart</strong> recomienda productos personalizados.</li>
+                    <li><strong>Ant Financial</strong> aprueba créditos con un clic.</li>
+                </ul>
+                
+                <p>Este motor invisible permite a las empresas ganar en:</p>
+                <ol class="key-points">
+                    <li><strong>Escala:</strong> crecer sin límites</li>
+                    <li><strong>Alcance:</strong> conectarse con más servicios</li>
+                    <li><strong>Aprendizaje:</strong> mejorar con cada dato</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="scene">
+            <div class="scene-header">
+                <div class="scene-icon">3</div>
+                <h2 class="scene-title">La caída de Kodak y la era de las fotos infinitas</h2>
+            </div>
+            <div class="scene-content">
+                <p>Antes, tomar fotos era costoso. Kodak reinaba con carretes y revelado.</p>
+                <p>Pero llegó la fotografía digital: hoy, se suben 10 billones de fotos al año, que alimentan a gigantes como Google y Facebook para entrenar algoritmos de reconocimiento.</p>
+                <p>De esta ola nacieron TikTok y Snapchat, que no venden cámaras, pero controlan cómo compartimos recuerdos.</p>
+                
+                <div class="highlight">
+                    <p>📌 Lección: las guerras del futuro no son de productos, sino de modelos operativos digitales.</p>
+                </div>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Modelo tradicional (Kodak)</th>
+                        <th>Modelo digital (TikTok/Snapchat)</th>
+                    </tr>
+                    <tr>
+                        <td>Enfoque</td>
+                        <td>Vender productos</td>
+                        <td>Controlar plataformas</td>
+                    </tr>
+                    <tr>
+                        <td>Fuente de valor</td>
+                        <td>Fabricación y venta</td>
+                        <td>Datos y algoritmos</td>
+                    </tr>
+                    <tr>
+                        <td>Escalabilidad</td>
+                        <td>Limitada</td>
+                        <td>Prácticamente ilimitada</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="scene">
+            <div class="scene-header">
+                <div class="scene-icon">4</div>
+                <h2 class="scene-title">Los titanes digitales</h2>
+            </div>
+            <div class="scene-content">
+                <p>Los autores nos presentan a tres protagonistas de esta colisión:</p>
+                
+                <ol class="key-points">
+                    <li><strong>Amazon</strong> – El monstruo digital.
+                        <p>Con IA y robótica, convierte la logística en un cerebro que mejora mientras crece. Alexa и Echo se meten en nuestras casas y transforman cómo compramos y pagamos.</p>
+                    </li>
+                    <li><strong>Walmart</strong> – El gigante que aprende a bailar.
+                        <p>Para no quedar atrás, se alía con Microsoft, compra startups y usa IA en tiendas físicas (mapas de calor, apps de personalización). Pero enfrenta dilemas: ¿hasta dónde puede mirar nuestros datos sin invadir nuestra privacidad?</p>
+                    </li>
+                    <li><strong>Tencent (WeChat)</strong> – El ecosistema total.
+                        <p>En China, una sola app sirve para todo: chatear, pagar cuentas, pedir taxis, hacer citas médicas. Con mil millones de usuarios, superó a bancos tradicionales en alcance y velocidad.</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="scene">
+            <div class="scene-header">
+                <div class="scene-icon">5</div>
+                <h2 class="scene-title">El lado oscuro del poder digital</h2>
+            </div>
+            <div class="scene-content">
+                <p>Todo poder tiene riesgos:</p>
+                <ul class="key-points">
+                    <li>Sesgos en algoritmos que deciden préstamos.</li>
+                    <li>Privacidad comprometida en tiendas o apps.</li>
+                    <li>Noticias falsas que manipulan elecciones.</li>
+                </ul>
+                
+                <p>La IA no es solo un avance tecnológico, sino un cambio cultural y ético. Exige líderes que piensen distinto y reguladores que sepan equilibrar innovación con justicia.</p>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">¿Cuál de estos es un desafío ético presentado por la IA?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="quiz2" value="a"> a) La velocidad de procesamiento de datos</label>
+                        <label class="quiz-option"><input type="radio" name="quiz2" value="b"> b) Los sesgos en los algoritmos de decisión</label>
+                        <label class="quiz-option"><input type="radio" name="quiz2" value="c"> c) El costo de implementación</label>
+                    </div>
+                    <button class="quiz-submit" onclick="checkQuiz(2)">Verificar respuesta</button>
+                    <button class="quiz-submit reset-quiz" onclick="resetQuiz(2)">Reiniciar</button>
+                    <div class="quiz-result" id="result2"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scene">
+            <div class="scene-header">
+                <div class="scene-icon">6</div>
+                <h2 class="scene-title">El llamado de los autores</h2>
+            </div>
+            <div class="scene-content">
+                <p>Marco Iansiti y Karim Lakhani concluyen:</p>
+                <div class="highlight">
+                    <p>"Estamos entrando en una nueva economía, donde las empresas deben re-inventarse o morir. La IA no es un accesorio, es el nuevo sistema operativo del mundo".</p>
+                </div>
+                
+                <p class="highlight">📌 La gran pregunta para cada empresa y líder es:</p>
+                <p class="highlight" style="text-align: center; font-size: 1.2rem;">¿vas a ser el próximo Kodak… o el próximo Amazon?</p>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Según los autores, ¿qué debe hacer una empresa para sobrevivir en la era de la IA?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="quiz3" value="a"> a) Mantener sus procesos tradicionales</label>
+                        <label class="quiz-option"><input type="radio" name="quiz3" value="b"> b) Adoptar la IA como sistema operativo central</label>
+                        <label class="quiz-option"><input type="radio" name="quiz3" value="c"> c) Esperar a que la tecnología madure</label>
+                    </div>
+                    <button class="quiz-submit" onclick="checkQuiz(3)">Verificar respuesta</button>
+                    <button class="quiz-submit reset-quiz" onclick="resetQuiz(3)">Reiniciar</button>
+                    <div class="quiz-result" id="result3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Material didáctico basado en el storytelling del Capítulo 1: La Era de la IA</p>
+        <p>© 2023 - Diseñado para fines educativos</p>
+    </footer>
+
+    <script>
+        // Función para verificar las respuestas del quiz
+        function checkQuiz(quizNumber) {
+            const answers = {
+                1: "b",
+                2: "b",
+                3: "b"
+            };
+            
+            const selectedOption = document.querySelector('input[name="quiz' + quizNumber + '"]:checked');
+            const resultElement = document.getElementById('result' + quizNumber);
+            
+            if (!selectedOption) {
+                resultElement.textContent = "Por favor, selecciona una respuesta.";
+                resultElement.style.display = "block";
+                resultElement.style.color = "#e74c3c";
+                return;
+            }
+            
+            if (selectedOption.value === answers[quizNumber]) {
+                resultElement.textContent = "¡Correcto! Has comprendido este concepto.";
+                resultElement.style.color = "#27ae60";
+            } else {
+                resultElement.textContent = "Intenta nuevamente. Revisa la escena para encontrar la respuesta.";
+                resultElement.style.color = "#e74c3c";
+            }
+            
+            resultElement.style.display = "block";
+        }
+        
+        // Función para reiniciar los quizzes
+        function resetQuiz(quizNumber) {
+            const options = document.querySelectorAll('input[name="quiz' + quizNumber + '"]');
+            options.forEach(option => {
+                option.checked = false;
+            });
+            
+            const resultElement = document.getElementById('result' + quizNumber);
+            resultElement.style.display = "none";
+        }
+        
+        // Barra de progreso de lectura
+        window.addEventListener('scroll', function() {
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset;
+            const trackLength = docHeight - winHeight;
+            const progress = Math.floor((scrollTop / trackLength) * 100);
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+        });
+    </script>
+</body>
+</html>
